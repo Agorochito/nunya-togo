@@ -1,5 +1,29 @@
 # Historique
 
+## 5.30.0 (révision du 27 novembre 2026) · accueil, catalogue et leçons affinés
+
+Cette révision a été fusionnée (PR #18) sans entrée d'historique ; elle est consignée ici. Le numéro reste 5.30.0 : la version servie s'écrit désormais `5.30.0-` suivie d'une empreinte de 12 caractères, qui change à chaque fichier livré modifié.
+
+- **Accueil guidé selon le profil.**
+  - Qui revient voit « Ma prochaine action » : le cours, la leçon suivante, sa durée et son état hors ligne (« Prêt hors ligne », « À enregistrer hors ligne » ou « À actualiser hors ligne »), avec « Continuer » ou « Reprendre ». Quand le cours est terminé, l'accueil propose « Revoir », et la reprise cherche la leçon non faite la plus proche avant de se rabattre sur un autre cours. L'anneau de pourcentage laisse la place à cette carte.
+  - Un lycéen (Seconde, Première ou Terminale, d'après son profil) arrive sur « Révise à ton rythme » avec « Voir mes cours » et la « Révision du jour ».
+  - Un premier visiteur voit « Choisir mon premier pas », qui ouvre le choix du parcours, puis trois espaces (Apprendre, Réviser, Découvrir). Le niveau 0 « Découverte du numérique » reste proposé.
+  - Les domaines, les trois cours d'entrée et les chiffres clés de la 5.30.0 ne figurent plus sur l'accueil. Les parcours métiers et les informations utiles sont repliés sous « Parcours métiers et infos utiles ».
+  - Mesures en production : environ 2 060 px à 1 440 px et 2 670 px à 360 px à la première visite, contre 4 987 et 7 173 px pour la première 5.30.0.
+- **Catalogue.** Les cartes affichent l'icône de la technologie quand elle existe (Python, HTML, CSS, JavaScript, React, SQL, PostgreSQL, Linux, C++, Java, PHP, TypeScript, Node.js, Git). Le catalogue accepte un filtre de domaine dans l'adresse (`#/apprendre?domaine=web|data|sec|tools`) et affiche une illustration quand aucun programme ne correspond.
+- **Leçons.**
+  - L'onglet ouvert (Comprendre ou Pratiquer et tester) et la position de lecture sont mémorisés et rétablis au rechargement ; ils font partie de l'export et de la restauration de sauvegarde.
+  - Sur téléphone, un lien du plan de la leçon ramène à la bonne section et à l'onglet de lecture, et les onglets restent visibles en haut de l'écran.
+  - Le bouton « Arrêter » n'apparaît que pendant une exécution. Changer d'exercice replace le focus sur le sélecteur.
+  - La taille du texte de lecture est pilotée par une variable CSS (17 px par défaut).
+- **Ma progression** : sans aucune activité, les sections « Reprendre ou terminer » et « Jalons » ne sont pas affichées, au lieu de se montrer vides.
+- **Navigation** : les icônes du tiroir et des actions de soutien (avis, aide) sont alignées sur une même grille.
+- **Technique** :
+  - `scripts/release-fingerprint.mjs` calcule l'empreinte à partir du contenu de `dist/`, de `index.html` et de `sw.js`, et `build-academy.mjs` l'applique à l'adresse de l'application et au nom du cache (`nunya-v5.30.0-<empreinte>`) ;
+  - `data/link_check_report.json` (plus de 112 000 lignes) quitte le dépôt ; `npm run check:links` le recrée à son exécution ;
+  - tests ajoutés : `test-lesson-resume.mjs` (onglet et position rétablis), `test-content-availability.mjs` (parcours disponibles et à venir dans Mon avenir, avec axe) et `tests/release-fingerprint.test.mjs` ; `test-home-guided.mjs`, `test-course-catalogue.mjs`, `test-lesson-responsive.mjs` et les tests de sauvegarde sont mis à jour ;
+  - `test:browser` teste encore la mise à jour depuis la 5.29.1 (`--from=c6163ef3`), pas depuis la 5.30.0 initiale (`32814a96`).
+
 ## 5.30.0 — 24 novembre 2026 · refonte visuelle globale
 
 - **Navigation** : sur ordinateur, un en-tête horizontal remplace la barre latérale (Accueil, Apprendre, Mes cours, Métiers, Bibliothèque, un menu « Plus » pour le reste, la recherche, Nunya Aide, la langue et « Commencer »). Sur tablette et téléphone, un tiroir et une barre du bas prennent le relais. Le menu « Plus » se ferme après un choix ou un clic à l'extérieur. L'en-tête est contrôlé à treize largeurs, de 801 à 1 440 px, et reste utilisable à 320 px.
