@@ -43,7 +43,7 @@
 .ref-site #main :is(button,a).primary,.ref-site #main a.primary{border-radius:10px;font-weight:750}
 .ref-site #main a:not([class]),.ref-site #main .text-link{color:var(--accent-text)}
 .ref-site .page-footer{max-width:1220px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 28px;border-top:1px solid var(--theme-line);color:var(--theme-muted)}
-.ref-site .page-footer button{color:var(--accent-text)}
+.ref-site .page-footer button,.ref-site .page-footer a{color:var(--accent-text)}.ref-site .footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 .ref-site :focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
 .ref-site .a-path-chip{z-index:2}
 /* Fond de base opaque sous la surface (comme dans academy-layout.css) : en ambiance Verre la surface est translucide, et sans base le contraste des libellés dépendait de ce qui se trouve derrière. */

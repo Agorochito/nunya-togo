@@ -1,5 +1,16 @@
 # Historique
 
+## Non publié · pages légales (brouillon, bloquant avant publication)
+
+Le numéro de version est à fixer par le propriétaire au moment de la publication ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Page « Mentions légales »** (`#/mentions-legales`) : éditeur, contact, hébergement et services techniques (Vercel, Supabase, Groq, Wandbox), propriété intellectuelle, avertissement sur les contenus pédagogiques et l'IA, renvoi à la loi togolaise n° 2019-014 et à l'IPDCP.
+- **Page « Confidentialité » complétée** : responsable du traitement, droits d'accès, de correction et de suppression, information des parents et tuteurs, transferts hors du Togo. Le texte sur YouTube est corrigé : les vignettes viennent de `i.ytimg.com` dès l'affichage de la bibliothèque, seul le lecteur vidéo est conditionné à l'activation.
+- **Pied de page** : deux liens, « Mentions légales » et « Confidentialité », à côté de « À propos de Nunya ».
+- **`LICENSE`** : tous droits réservés ; les contenus de tiers restent sous leurs propres licences.
+- **À compléter avant toute mise en production** : six champs `[À COMPLÉTER : …]` (nom ou raison sociale, statut, adresse, responsable de publication, adresse de contact, récépissé IPDCP). Relecture par un juriste et déclaration auprès de l'IPDCP restent à faire côté propriétaire.
+- Technique : la route `mentions-legales` est ajoutée au routeur de l'académie, au fil d'Ariane et à la liste des routes où le panneau Nunya Aide reste masqué ; bundle et empreinte de release régénérés.
+
 ## 5.30.0 (révision du 27 novembre 2026) · accueil, catalogue et leçons affinés
 
 Cette révision a été fusionnée (PR #18) sans entrée d'historique ; elle est consignée ici. Le numéro reste 5.30.0 : la version servie s'écrit désormais `5.30.0-` suivie d'une empreinte de 12 caractères, qui change à chaque fichier livré modifié.
