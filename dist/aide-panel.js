@@ -16,7 +16,7 @@ export function init(api){
    const l=lesson();if(l){const ex=l.exercises?.[exercise];
     return {key:'py:'+l.id,label:'Leçon · '+l.title_fr,kind:'python',course:'Python : les bases',title:l.title_fr,text:clip([l.idea_fr,...(l.body_fr||[])].join('\n\n'),2800),exercise:ex?clip(ex.title_fr+' : '+ex.instruction_fr,780):'',codeAvailable:!!ex};}
   }
-  if(['accueil','profil','portfolio','progression','revision','hors-ligne','confidentialite','aide','recherche','apprendre'].includes(route.kind))return null;
+  if(['accueil','profil','portfolio','progression','revision','hors-ligne','confidentialite','mentions-legales','aide','recherche','apprendre'].includes(route.kind))return null;
   const main=$('#main'),title=main?.querySelector('h1')?.textContent||document.title;
   return {key:'page:'+location.hash,label:'Page · '+clip(title,70),kind:'page',title:clip(title,150),text:clip(main?.innerText||'',2000)};
  }
