@@ -1,5 +1,15 @@
 # Historique
 
+## Non numéroté · écrans cassés
+
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Accueil** : les trois portes restent côte à côte au-delà de 900 px, puis prennent toute la largeur.
+- **Cours Git** : les titres des leçons ne sont plus rejetés à droite.
+- **Cours avec modules** : les numéros ne sont plus coupés et tombent sur la ligne verticale.
+- **Leçons de code sur ordinateur** : les boutons ne recouvrent plus les touches de symboles, qui ne sont plus affichées à partir de 1001 px avec une souris.
+- **Guide public** : réécrit en court, avec l'adresse actuelle ; les contenus annoncés mais absents et la note destinée aux outils d'IA sont retirés.
+
 ## Non numéroté · accueil « Soleil »
 
 Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
