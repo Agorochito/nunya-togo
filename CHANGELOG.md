@@ -1,14 +1,15 @@
 # Historique
 
-## Non publié · pages légales (brouillon, bloquant avant publication)
+## Non numéroté · pages légales
 
-Le numéro de version est à fixer par le propriétaire au moment de la publication ; cette entrée ne change pas le numéro 5.30.0.
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
 
 - **Page « Mentions légales »** (`#/mentions-legales`) : éditeur, contact, hébergement et services techniques (Vercel, Supabase, Groq, Wandbox), propriété intellectuelle, avertissement sur les contenus pédagogiques et l'IA, renvoi à la loi togolaise n° 2019-014 et à l'IPDCP.
 - **Page « Confidentialité » complétée** : responsable du traitement, droits d'accès, de correction et de suppression, information des parents et tuteurs, transferts hors du Togo. Le texte sur YouTube est corrigé : les vignettes viennent de `i.ytimg.com` dès l'affichage de la bibliothèque, seul le lecteur vidéo est conditionné à l'activation.
 - **Pied de page** : deux liens, « Mentions légales » et « Confidentialité », à côté de « À propos de Nunya ».
 - **`LICENSE`** : tous droits réservés ; les contenus de tiers restent sous leurs propres licences.
-- **À compléter avant toute mise en production** : six champs `[À COMPLÉTER : …]` (nom ou raison sociale, statut, adresse, responsable de publication, adresse de contact, récépissé IPDCP). Relecture par un juriste et déclaration auprès de l'IPDCP restent à faire côté propriétaire.
+- **Éditeur renseigné (12 décembre 2026)** : la première version est partie en production avec six champs `[À COMPLÉTER : …]` (PR #20). La page est réécrite en plus court : propriétaire et responsable de la publication « groupe Nunya », contact par e-mail, hébergeur, propriété intellectuelle, contenus, données personnelles. Le détail des services techniques reste dans « Confidentialité ».
+- Relecture par un juriste et déclaration auprès de l'IPDCP restent à faire côté propriétaire.
 - Technique : la route `mentions-legales` est ajoutée au routeur de l'académie, au fil d'Ariane et à la liste des routes où le panneau Nunya Aide reste masqué ; bundle et empreinte de release régénérés.
 
 ## 5.30.0 (révision du 27 novembre 2026) · accueil, catalogue et leçons affinés
