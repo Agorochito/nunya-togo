@@ -2,8 +2,8 @@
   "results": [
     {
       "width": 360,
-      "firstVisitHeight": 2243,
-      "progressHeight": 2492,
+      "firstVisitHeight": 1912,
+      "progressHeight": 2508,
       "doors": 3,
       "heroPrimary": 1,
       "secondarySectionsCollapsed": true,
@@ -22,8 +22,8 @@
     },
     {
       "width": 768,
-      "firstVisitHeight": 1911,
-      "progressHeight": 1868,
+      "firstVisitHeight": 1628,
+      "progressHeight": 1891,
       "doors": 3,
       "heroPrimary": 1,
       "secondarySectionsCollapsed": true,
@@ -42,8 +42,8 @@
     },
     {
       "width": 1024,
-      "firstVisitHeight": 1968,
-      "progressHeight": 1776,
+      "firstVisitHeight": 1666,
+      "progressHeight": 1747,
       "doors": 3,
       "heroPrimary": 1,
       "secondarySectionsCollapsed": true,
@@ -62,8 +62,8 @@
     },
     {
       "width": 1440,
-      "firstVisitHeight": 1557,
-      "progressHeight": 1764,
+      "firstVisitHeight": 1505,
+      "progressHeight": 1736,
       "doors": 3,
       "heroPrimary": 1,
       "secondarySectionsCollapsed": true,

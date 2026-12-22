@@ -16,16 +16,9 @@ html[data-mode=dark] .nl,html[data-ambiance=nuit] .nl{--nl-deep:var(--theme-bg)}
 #main .nl h3{font-size:var(--fs-4);line-height:1.2;margin:0}
 .nl-head>p,.nl-lead{text-wrap:pretty}
 .nl-eyebrow,.nl-kicker{margin:0 0 var(--sp-3);font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
-.nl-head{max-width:720px;margin:0 0 var(--sp-6)}
+.nl-head{max-width:720px;margin:0 0 var(--sp-5)}
 .nl-head>p:last-child{margin:0;font-size:clamp(16px,1rem + .3vw,19px);color:var(--theme-muted)}
 
-/* Bandeau des technologies : une ligne qui défile (doigt, clavier, molette), un fondu à droite signale la suite. */
-.nl-strip{--nl-strip-bg:color-mix(in srgb,var(--hero-bg) 62%,var(--nl-deep));position:relative;background:var(--hero-bg);background:var(--nl-strip-bg);--accent-text:var(--hero-accent)}
-.nl-strip::after{content:"";position:absolute;top:0;right:0;bottom:0;width:48px;background:linear-gradient(90deg,transparent,var(--nl-strip-bg));pointer-events:none}
-.nl-strip ul{display:flex;gap:2px;margin:0;padding:6px 48px 6px clamp(10px,3vw,40px);scroll-padding-inline:16px 56px;list-style:none;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--hero-muted) transparent}
-.nl-strip li{flex:none}
-.nl .nl-strip a{display:block;padding:9px 13px;border-radius:var(--r-s);color:var(--hero-ink);font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}
-.nl .nl-strip a:hover{color:var(--hero-accent);text-decoration:underline;text-underline-offset:4px}
 
 /* Héros : bande sombre pleine largeur, un message, une action principale. */
 #main .nl-hero{position:relative;margin:0;padding:clamp(44px,6vw,96px) 0 clamp(60px,7vw,112px);background:var(--hero-bg);color:var(--hero-ink);--theme-ink:var(--hero-ink);--ink:var(--hero-ink);--theme-muted:var(--hero-muted);--muted:var(--hero-muted);--accent-text:var(--hero-accent);--warm:var(--hero-accent);--line-strong:var(--hero-muted)}
@@ -40,28 +33,7 @@ html[data-mode=dark] .nl,html[data-ambiance=nuit] .nl{--nl-deep:var(--theme-bg)}
 .nl .nl-cta-main:hover{text-decoration:underline;text-underline-offset:3px}
 .nl .nl-ghost{min-height:56px;padding:0 24px;border:2px solid var(--hero-muted);border-radius:var(--r-pill);background:none;color:var(--hero-ink);font:inherit;font-size:var(--fs-3);font-weight:700;cursor:pointer}
 .nl .nl-ghost:hover{background:color-mix(in srgb,var(--hero-ink) 10%,transparent)}
-.nl .nl-all{min-height:44px;padding:0 var(--sp-2);color:var(--hero-ink);font-size:var(--fs-3);font-weight:700;text-decoration:underline;text-decoration-color:var(--hero-accent);text-decoration-thickness:2px;text-underline-offset:5px}
 
-/* Carte « éditeur » : fenêtre claire dans le héros, couleurs de code tirées des domaines. */
-.nl-editor{--theme-raised:transparent;--theme-ink:var(--nl-ink);--ink:var(--nl-ink);--theme-muted:var(--nl-muted);--accent-text:var(--nl-accent);--warm:var(--nl-warm)}
-.nl-editor{margin:0;overflow:hidden;border-radius:var(--r-l);background:var(--nl-surface);color:var(--nl-ink);box-shadow:var(--amb-shadow-hi)}
-html[data-ambiance=verre] .nl-editor{background:var(--nl-field)}
-.nl-editor-bar{display:flex;align-items:center;gap:var(--sp-3);padding:12px 18px;border-bottom:1px solid var(--theme-line);background:color-mix(in srgb,var(--nl-ink) 5%,transparent)}
-.nl-dots{display:flex;gap:6px}
-.nl-dots i{width:11px;height:11px;border-radius:50%;background:var(--theme-line)}
-.nl-dots i:first-child{background:var(--sun)}
-.nl-editor-file{font:600 13px/1.2 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:var(--nl-muted)}
-/* Les lignes longues passent à la ligne à toutes les largeurs : pas de zone qui défile sans être atteignable au clavier (axe scrollable-region-focusable). */
-.nl .nl-code{margin:0;padding:18px 20px;background:none;border:0;font:15px/1.7 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:var(--nl-ink);tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
-.nl .nl-code code{font:inherit;background:none;padding:0;color:inherit}
-.nl-k{color:var(--dom-web);font-weight:700}.nl-s{color:var(--dom-data)}.nl-n{color:var(--warm)}.nl-c{color:var(--nl-muted);font-style:italic}.nl-f{color:var(--dom-lang);font-weight:600}
-.nl-editor-out{padding:14px 20px 18px;border-top:1px solid var(--theme-line);background:color-mix(in srgb,var(--nl-ink) 4%,transparent)}
-.nl-editor-label{display:block;margin:0 0 6px;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--nl-muted)}
-.nl-out{display:block;white-space:pre-wrap;font:15px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:var(--nl-ink)}
-.nl .nl-editor-try{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:var(--sun);color:var(--sun-on);font-weight:750;text-decoration:none}
-.nl .nl-editor-try:hover{text-decoration:underline}
-/* La carte coupe ce qui dépasse (coins arrondis) : l’anneau de focus du bouton est donc dessiné à l’intérieur, en couleur d’encre du bouton. */
-.nl .nl-editor-try:focus-visible{outline:3px solid var(--sun-on);outline-offset:-6px}
 
 /* Prochaine action de l’apprenant qui revient : destination explicite, durée et état hors ligne. */
 .nl-progress{padding:clamp(22px,3vw,32px);border:1px solid color-mix(in srgb,var(--hero-ink) 22%,transparent);border-radius:var(--r-l);background:color-mix(in srgb,var(--hero-ink) 7%,transparent)}
@@ -86,24 +58,17 @@ html[data-ambiance=verre] .nl-editor{background:var(--nl-field)}
 .nl .nl-progress-link{color:var(--hero-accent);font-weight:700}
 
 /* Bandes pleine largeur, une idée chacune ; fond de page et surface alternent. En mode sombre, la surface « relevée » marque mieux l’alternance. */
-.nl-band{position:relative;padding:clamp(48px,7vw,96px) 0}
+.nl-band{position:relative;padding:clamp(28px,4vw,52px) 0}
 .nl-band-surface{background:var(--theme-surface)}
 html[data-mode=dark]:not([data-ambiance=verre]) .nl-band-surface,html[data-ambiance=nuit] .nl-band-surface{background:var(--theme-raised)}
 .nl-band-dark{background:var(--hero-bg);color:var(--hero-ink);--theme-ink:var(--hero-ink);--ink:var(--hero-ink);--theme-muted:var(--hero-muted);--muted:var(--hero-muted);--accent-text:var(--hero-accent);--warm:var(--hero-accent)}
-/* Transitions entre les bandes sombres et leurs voisines (5.28.1, à la place de la barre tissée) : des arcs doux.
-   Le héros se termine en arc vers le bas ; une bande sombre s’ouvre en dôme qui chevauche le bas de la section précédente
-   (ses coins laissent voir la couleur de cette section, quelle qu’elle soit) et, sauf la dernière, se referme en arc. */
-.nl{--nl-curve:clamp(24px,4vw,56px)}
-#main .nl-hero{border-radius:0 0 50% 50% / 0 0 var(--nl-curve) var(--nl-curve)}
-.nl-band-dark{z-index:1;margin-top:calc(-1 * var(--nl-curve));padding-top:calc(clamp(48px,7vw,96px) + var(--nl-curve));border-radius:50% 50% 0 0 / var(--nl-curve) var(--nl-curve) 0 0}
-.nl-band-dark{border-radius:50% / var(--nl-curve)}
+.nl-band-dark{z-index:1}
 .nl-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
 .nl-actions.nl-center{justify-content:center}
 .nl .nl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1.5px solid var(--line-strong);border-radius:var(--r-pill);background:none;color:var(--theme-ink);font:inherit;font-size:var(--fs-3);font-weight:700;text-decoration:none;cursor:pointer}
 .nl .nl-btn:hover{background:color-mix(in srgb,var(--theme-ink) 7%,transparent)}
 .nl .nl-btn-solid{border-color:var(--accent);background:var(--accent);color:var(--accent-on)}
 .nl .nl-btn-solid:hover{background:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.nl .nl-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent-text);font-weight:700}
 
 /* Couleurs de domaine (marques, portes, engagements). */
 [data-dom=web]{--dom-c:var(--dom-web);--dom-s:var(--dom-web-soft)}[data-dom=lang]{--dom-c:var(--dom-lang);--dom-s:var(--dom-lang-soft)}[data-dom=data]{--dom-c:var(--dom-data);--dom-s:var(--dom-data-soft)}[data-dom=sec]{--dom-c:var(--dom-sec);--dom-s:var(--dom-sec-soft)}[data-dom=tools]{--dom-c:var(--dom-tools);--dom-s:var(--dom-tools-soft)}[data-dom=algo]{--dom-c:var(--dom-algo);--dom-s:var(--dom-algo-soft)}
@@ -115,17 +80,12 @@ html[data-mode=dark] :is(.nl-mark,.nl-why-icon) img,html[data-ambiance=nuit] :is
 /* « Par où commencer ? » : trois portes de même poids, chacune avec une question, un cours, une promesse et une seule action pleine. */
 .nl-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);margin:0;padding:0;list-style:none}
 .nl-doors-single{grid-template-columns:minmax(0,min(100%,640px));justify-content:center}
-.nl-door{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;padding:clamp(20px,2.4vw,28px);border:1px solid var(--theme-line);border-top:6px solid var(--dom-c);border-radius:var(--r-l);background:var(--theme-surface);color:var(--theme-ink);box-shadow:var(--amb-shadow)}
-html[data-ambiance=verre] .nl-door{background:var(--nl-field)}
-.nl-door-q{margin:0;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+.nl-door{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;border:2px solid var(--theme-ink);border-radius:24px;background:var(--theme-surface);color:var(--theme-ink);box-shadow:0 6px 0 var(--theme-ink)}
+.nl .nl-door-link{display:flex;flex:1;align-items:center;gap:16px;padding:18px 20px;color:inherit;text-decoration:none}
+.nl-door-link::after{content:"";position:absolute;inset:0;border-radius:22px}
+.nl-door-q{margin:2px 0 0;font-size:15px;font-weight:600;color:var(--theme-muted)}
 #nl-start-title{scroll-margin-top:96px}
-.nl-door-head{display:flex;align-items:center;gap:14px}
-#main .nl .nl-door-head h3{font-size:clamp(19px,1rem + .4vw,22px);overflow-wrap:anywhere}
-.nl-door-text{margin:0;color:var(--theme-ink)}
-.nl-door-meta{margin:0;font-size:14px;color:var(--theme-muted)}
-.nl-door-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);margin-top:auto;padding-top:var(--sp-2)}
-.nl-door-secondary{color:var(--accent-text);font-size:14px;font-weight:700;text-decoration:none}
-.nl-door-secondary:hover{text-decoration:underline;text-underline-offset:3px}
+.nl-door-secondary{position:relative;z-index:1;align-self:flex-start;min-height:32px;margin:-12px 0 8px 92px;color:var(--accent-text);font-size:14px;font-weight:700}
 .nl-zero{margin:var(--sp-5) 0 0;color:var(--theme-muted)}
 .nl .nl-zero a{color:var(--accent-text);font-weight:700}
 
@@ -163,11 +123,13 @@ html[data-ambiance=verre] .nl-door{background:var(--nl-field)}
 /* Première visite : ambiance et choix libre. */
 .nl-first{max-width:760px;text-align:center}
 .nl-first>p{color:var(--theme-muted)}
-.nl-first .ambiance-quick{margin-top:var(--sp-5)}
+.nl-first .ambiance-quick{margin-top:var(--sp-4)}
+.nl-first h2{margin:0;font-size:clamp(20px,1rem + .6vw,26px)}
+.nl-first>p{margin:var(--sp-2) 0 0;font-size:14px}
 
 @media (prefers-reduced-motion:no-preference){
   .nl .nl-door,.nl .nl-btn,.nl .nl-chip{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
-  .nl .nl-door:hover{transform:translateY(-3px);box-shadow:var(--amb-shadow-hi)}
+  .nl .nl-door:hover{transform:translateY(-2px)}
 }
 @media (max-width:1100px){
   .nl-doors,.nl-why{grid-template-columns:minmax(0,1fr)}
@@ -181,8 +143,6 @@ html[data-ambiance=verre] .nl-door{background:var(--nl-field)}
   .nl-mark{width:48px;height:48px;font-size:18px;border-radius:13px}
   #main .nl-hero .nl-cta{flex-direction:column;align-items:stretch}
   .nl .nl-cta .nl-cta-main,.nl .nl-ghost{width:100%;justify-content:center;text-align:center}
-  .nl .nl-all{align-self:center}
-  .nl .nl-code{font-size:14px;padding:14px 16px}
   .nl-next-action-title{font-size:24px}
   .nl-chips{grid-template-columns:minmax(0,1fr)}
 }
@@ -202,37 +162,44 @@ html[data-ambiance=verre] .nl-door{background:var(--nl-field)}
   background:var(--theme-bg);
   color:var(--theme-ink);
 }
-.nl-hero--photo::before{content:"";position:absolute;z-index:-1;inset:0 0 0 40%;pointer-events:none;background-image:linear-gradient(90deg,var(--theme-bg),color-mix(in srgb,var(--theme-bg) 80%,transparent) 25%,transparent 72%),url("../images/learning-group.jpg");background-position:center,center 48%;background-size:100% 100%,cover}
+.nl-hero--photo::before{content:"";position:absolute;z-index:-1;top:24px;bottom:24px;right:max(var(--nl-gutter),calc((100% - 1200px)/2 + var(--nl-gutter)));width:min(44%,520px);border-radius:200px 200px 28px 28px;background:url("../images/learning-group.jpg") 72% 40%/cover}
 .nl-hero-grid{position:relative;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px)}
 .nl-hero-side{display:flex;align-items:flex-end;justify-content:flex-end}
-@media(max-width:900px){.nl-hero-grid{grid-template-columns:minmax(0,1fr)}}
 #main .nl-hero h1{font-size:clamp(38px,3.5vw,56px)}
 #main .nl-hero h1 span{color:var(--accent-text)}
 #main .nl-hero .nl-lead{max-width:620px;color:var(--theme-muted)}
 .nl-hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin:var(--sp-5) 0 0;padding:0;list-style:none}
 .nl-hero-facts li{padding:7px 12px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--theme-surface);color:var(--theme-ink);font-size:14px;font-weight:650}
 .nl .nl-cta .nl-cta-main{background:var(--accent);color:var(--accent-on)}
-.nl-band-dark{margin-top:0;padding-top:clamp(48px,7vw,96px);border-radius:0}
-.nl-band-dark{border-radius:0}
+.nl-band-dark{padding-top:clamp(28px,4vw,52px)}
 @media(max-width:700px){
   .nl-hero-facts{gap:8px}
   .nl-hero-facts li{padding:7px 10px}
 }
 
-.nl-photo-credit{justify-self:end;align-self:end;max-width:320px;margin:0;padding:10px 12px;border:1px solid var(--theme-line);border-radius:var(--r-s);background:color-mix(in srgb,var(--theme-bg) 92%,transparent);color:var(--theme-ink);font-size:12px;line-height:1.45}
-.nl-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:900px){
-  .nl-hero--photo::before{inset:0;background-image:linear-gradient(180deg,color-mix(in srgb,var(--theme-bg) 94%,transparent),color-mix(in srgb,var(--theme-bg) 90%,transparent)),url("../images/learning-group.jpg");background-position:center,center 46%;background-size:100% 100%,cover}
-  .nl-photo-credit{justify-self:start;max-width:100%;margin-top:var(--sp-3)}
-}
 @media(max-width:700px){
   .nl-band{padding-block:36px}
   .nl-band-dark{padding-top:36px}
-  html[data-mode=light] .nl-hero--photo::before{
-    background-image:linear-gradient(180deg,color-mix(in srgb,var(--theme-bg) 90%,transparent) 0%,color-mix(in srgb,var(--theme-bg) 82%,transparent) 42%,color-mix(in srgb,var(--theme-bg) 68%,transparent) 100%),url("../images/learning-group.jpg")
-  }
 }
 @media(min-width:701px) and (max-width:800px){
   .nl-band{padding-block:32px}
   .nl-band-dark{padding-top:32px}
+}
+
+/* Soleil : première visite, un gros titre, un bouton, la photo en arche et trois portes simples. */
+.nl-hero--photo .nl-hero-grid{min-height:clamp(400px,56vh,500px)}
+#main .nl-hero--soleil{border-bottom:0}
+#main .nl-hero--soleil h1{font-size:clamp(40px,5.2vw,76px);line-height:1;letter-spacing:-.045em;color:var(--deep)}
+.nl-hero--soleil h1 mark{background:linear-gradient(transparent 62%,var(--sun) 62%);color:inherit}
+html[data-mode=dark] .nl-hero--soleil h1 mark,html[data-ambiance=nuit] .nl-hero--soleil h1 mark{background:none;color:var(--sun)}
+.nl .nl-hero--soleil .nl-cta .nl-cta-main{min-height:60px;background:var(--sun);color:var(--sun-on);font-weight:800}
+.nl .nl-hero--soleil .nl-ghost{min-height:44px;padding:0 8px;border:0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.nl-band-doors{padding-top:8px}
+@media(max-width:900px){
+  .nl-hero--photo::before{position:static;display:block;width:auto;height:220px;margin:0 var(--nl-gutter) var(--sp-4);border-radius:100px 100px 24px 24px}
+  .nl-hero-grid,.nl-hero--photo .nl-hero-grid{min-height:0;grid-template-columns:minmax(0,1fr)}
+  .nl-hero--photo .nl-hero-side{display:none}
+}
+@media(max-width:700px){
+  .nl-door-secondary{margin-left:84px}
 }
