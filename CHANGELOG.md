@@ -1,5 +1,15 @@
 # Historique
 
+## Non numéroté · accueil « Soleil »
+
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Première visite simplifiée** : un titre court, un seul bouton « Essayer un cours maintenant » (première leçon HTML, sans compte), la photo en arche sans voile, et trois portes simples « Apprendre », « Mes cours », « Métiers ».
+- **Étiquettes retirées** du bandeau de première visite.
+- **Barre du bas** : « Coder » devient « Apprendre », « Mon avenir » devient « Métiers ».
+- **Code retiré** : bouton de défilement et styles de l’ancien bandeau des technologies et de la carte « éditeur », devenus inutilisés.
+- **Vérification** : le test navigateur de l’accueil suit la nouvelle structure et contrôle que l’accueil d’un apprenant qui revient tient sur une colonne jusqu’à 900 px.
+
 ## Non numéroté · pages légales
 
 Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.

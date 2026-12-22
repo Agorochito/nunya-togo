@@ -20,7 +20,7 @@ try{
   // Première visite.
   await fresh(p,null);
   const hero=p.locator('.nl-hero');await expect(hero.locator('h1')).toContainText('Apprends le numérique');
-  await expect(hero.locator('.nl-lead')).toContainText('sans créer de compte');
+  await expect(hero.locator('.nl-lead')).toContainText('sans compte');
   await expect(p.locator('.ref-header')).toBeVisible();await expect(p.locator('[data-ref-nav="accueil"]')).toHaveAttribute('aria-current','page');
   await expect(p.locator('link[href*="reference-redesign.css"]')).toHaveCount(1);
   const redesignOffline=await p.evaluate(async assets=>{const [css,response]=await Promise.all([fetch('./runtime/reference-redesign.css?v='+document.documentElement.dataset.release),fetch('./sw.js')]),sw=await response.text(),files=await Promise.all(assets.map(path=>fetch(path)));return {css:css.ok,precache:sw.includes("'./runtime/reference-redesign.css'"),release:sw.includes("nunya-v"+document.documentElement.dataset.release),assets:files.every(file=>file.ok),assetPrecache:assets.every(path=>sw.includes("'"+path+"'"))}},LANDING_ASSETS);
@@ -30,12 +30,6 @@ try{
   await expect(p.locator('.nl-photo-credit')).toHaveCount(0);await expect(p.locator('.nl-learner-art')).toHaveCount(0);
   const photoBackground=await hero.evaluate(el=>getComputedStyle(el,'::before').backgroundImage);
   expect(photoBackground).toContain('learning-group.jpg');
-  if(width===360){
-   const lightPhotoAlpha=await hero.evaluate(el=>Number(getComputedStyle(el,'::before').backgroundImage.match(/\/ ([\d.]+)\)/)?.[1]));
-   expect(lightPhotoAlpha).toBeLessThan(0.94);
-   const darkPhotoAlpha=await p.evaluate(()=>{const root=document.documentElement;root.dataset.mode='dark';const alpha=Number(getComputedStyle(document.querySelector('.nl-hero'),'::before').backgroundImage.match(/\/ ([\d.]+)\)/)?.[1]);root.dataset.mode='light';return alpha});
-   expect(darkPhotoAlpha).toBeCloseTo(0.94);
-  }
   await expect(p.locator('.nl-ref-domain,.nl-ref-course,.nl-ref-facts,.nl-tracks,.nl-close')).toHaveCount(0);
   const landingIcons=await p.locator('.nl-door .nl-mark img,.nl-chip .nl-mark img,.nl-why-icon img').evaluateAll(images=>images.map(img=>({src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0})));
   expect(landingIcons.length).toBeGreaterThan(8);expect(landingIcons.filter(icon=>!icon.loaded)).toEqual([]);
@@ -62,16 +56,16 @@ try{
    await summary.click();await more.locator('.ref-more-menu a[data-ref-nav="progression"]').click();await expect(p).toHaveURL(/#\/progression$/);await expect(more).not.toHaveAttribute('open');await p.goto(base+'#/accueil');
   }
   await expect(hero.locator('.primary')).toHaveCount(1);await expect(hero.locator('form,input')).toHaveCount(0);
-  await expect(hero.locator('.primary')).toHaveAttribute('data-home-start','');
+  await expect(hero.locator('.primary')).toHaveAttribute('href',/html-bases/);
   await expect(p.locator('.ref-start')).toHaveCount(0);await expect(p.locator('.ref-primary-nav [data-ref-nav="apprendre"]')).toHaveAttribute('href','#/apprendre');
   const doors=p.locator('.nl-door');await expect(doors).toHaveCount(3);
-  await expect(doors.nth(0).locator('h3')).toContainText('Apprendre à coder');
-  await expect(doors.nth(0).locator('.nl-btn-solid')).toHaveAttribute('href','#/apprendre');
-  await expect(doors.nth(1).locator('h3')).toContainText('Mes cours & examens');
-  await expect(doors.nth(1).locator('.nl-btn-solid')).toHaveAttribute('href','#/mes-cours');
+  await expect(doors.nth(0).locator('h3')).toContainText('Apprendre');
+  await expect(doors.nth(0).locator('.nl-door-link')).toHaveAttribute('href','#/apprendre');
+  await expect(doors.nth(1).locator('h3')).toContainText('Mes cours');
+  await expect(doors.nth(1).locator('.nl-door-link')).toHaveAttribute('href','#/mes-cours');
   await expect(doors.nth(1).locator('.nl-door-secondary')).toHaveAttribute('href','#/revision');
-  await expect(doors.nth(2).locator('h3')).toContainText('Mon avenir');
-  await expect(doors.nth(2).locator('.nl-btn-solid')).toHaveAttribute('href','#/avenir');
+  await expect(doors.nth(2).locator('h3')).toContainText('Métiers');
+  await expect(doors.nth(2).locator('.nl-door-link')).toHaveAttribute('href','#/avenir');
   await expect(p.locator('.nl-zero a')).toHaveAttribute('href','#/apprendre/decouverte');
   await expect(p.locator('#nl-learn-title,#nl-courses-title,.nl-tiles,.nl-close-links,#nl-more-title')).toHaveCount(0);
   await expect(p.locator('[data-onboarding="skip"]')).toHaveCount(1);await expect(p.locator('[data-onboarding="restore"]')).toHaveCount(1);
@@ -91,18 +85,20 @@ try{
   await expect(p.locator('.ambiance-quick')).toBeVisible();
   v=await audit(p);if(v.length)throw Error(`accueil étendu à ${width}px : ${v.join(' ; ')}`);
   await extras.locator('summary').click();await expect(extras).not.toHaveAttribute('open','');
-  const beforeStart=p.url();await hero.locator('.primary').click();await expect(p).toHaveURL(beforeStart);await expect(p.locator('#nl-start-title')).toBeInViewport();
+  await hero.locator('.primary').click();await expect(p).toHaveURL(/html-bases/);
+  // La leçon doit s’afficher ; on repart ensuite d’une première visite (l’ouvrir fait de nous un apprenant qui revient).
+  await expect(p.locator('#main h1')).toContainText('Créer un document');await fresh(p,null);await p.goto(base+'#/accueil');
   // Les portes mènent vers leurs espaces respectifs.
-  await doors.nth(0).locator('.nl-btn-solid').click();await expect(p).toHaveURL(/#\/apprendre$/);
-  await p.goto(base+'#/accueil');await doors.nth(1).locator('.nl-btn-solid').click();await expect(p).toHaveURL(/#\/mes-cours$/);
+  await doors.nth(0).locator('.nl-door-link').click();await expect(p).toHaveURL(/#\/apprendre$/);
+  await p.goto(base+'#/accueil');await doors.nth(1).locator('.nl-door-link').click();await expect(p).toHaveURL(/#\/mes-cours$/);
   await p.goto(base+'#/accueil');await doors.nth(1).locator('.nl-door-secondary').click();await expect(p).toHaveURL(/#\/revision$/);
-  await p.goto(base+'#/accueil');await doors.nth(2).locator('.nl-btn-solid').click();await expect(p).toHaveURL(/#\/avenir$/);
+  await p.goto(base+'#/accueil');await doors.nth(2).locator('.nl-door-link').click();await expect(p).toHaveURL(/#\/avenir$/);
 
   const schoolState={academy:{onboarded:true},profile:{name:'Afi',status:'highschool',school:'Première'},lang:'fr',ambiance:'nunya',theme:'light',curriculum:{}};
   await fresh(p,schoolState);await p.goto(base+'#/accueil');
   await expect(hero.locator('h1')).toContainText('Première');await expect(hero.locator('.primary')).toHaveAttribute('href','#/mes-cours');
   await expect(p.locator('.nl-door')).toHaveCount(1);await expect(p.locator('.nl-door h3')).toContainText('Révision du jour');
-  await expect(p.locator('.nl-door .nl-btn-solid')).toHaveAttribute('href','#/revision');
+  await expect(p.locator('.nl-door .nl-door-link')).toHaveAttribute('href','#/revision');
   await expect(p.locator('.nl-door-secondary')).toHaveCount(0);
   await expect(p.locator('[data-onboarding="begin"],.nl-zero')).toHaveCount(0);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
@@ -110,7 +106,7 @@ try{
 
   await fresh(p,{...schoolState,curriculum:{lastLesson:'py-m1-03',lastByCourse:{'python-bases':'py-m1-03'}}});await p.goto(base+'#/accueil');
   await expect(hero.locator('.primary')).toHaveAttribute('href',/py-m1-03$/);
-  await expect(p.locator('.nl-door')).toHaveCount(1);await expect(p.locator('.nl-door h3')).toContainText('Mes cours & examens');
+  await expect(p.locator('.nl-door')).toHaveCount(1);await expect(p.locator('.nl-door h3')).toContainText('Mes cours');
   await expect(p.locator('.nl-door a')).toHaveCount(1);await expect(p.locator('.nl-door a')).toHaveAttribute('href','#/mes-cours');
   expect(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   const returningSchoolAudit=await audit(p);if(returningSchoolAudit.length)throw Error(`accueil lycéen en reprise à ${width}px : ${returningSchoolAudit.join(' ; ')}`);
@@ -134,7 +130,8 @@ try{
   expect(s.minutes).toBe(20);expect(s.activity[day]).toBe(20);
   // Accueil de l’apprenant qui revient : reprise, rythme de la semaine, porte « Explorer ».
   await p.goto(base+'#/accueil');
-  await expect(hero.locator('h1')).toContainText('Bon retour, Afi.');await expect(hero.locator('.primary')).toContainText('Reprendre');
+  await expect(hero.locator('h1')).toContainText('Bon retour, Afi.');
+  if(await p.evaluate(()=>innerWidth<=900))expect(await hero.locator('.nl-hero-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);await expect(hero.locator('.primary')).toContainText('Reprendre');
   await expect(p.locator('.nl-door')).toHaveCount(1);await expect(p.locator('.nl-door h3')).toContainText('Explorer les autres cours');
   await expect(p.locator('.nl-zero')).toHaveCount(0);
   expect(await hero.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toBe('none');
