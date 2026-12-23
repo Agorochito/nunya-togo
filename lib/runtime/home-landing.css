@@ -132,11 +132,12 @@ html[data-mode=dark] :is(.nl-mark,.nl-why-icon) img,html[data-ambiance=nuit] :is
   .nl .nl-door:hover{transform:translateY(-2px)}
 }
 @media (max-width:1100px){
-  .nl-doors,.nl-why{grid-template-columns:minmax(0,1fr)}
-  .nl-doors-single{grid-template-columns:minmax(0,min(100%,640px))}
-  .nl-door,.nl-why-card{max-width:640px}
+  .nl-why{grid-template-columns:minmax(0,1fr)}
+  .nl-why-card{max-width:640px}
 }
 @media (max-width:900px){
+  /* Sous 900 px les portes passent sur une colonne et prennent toute la largeur, comme le bandeau au-dessus. */
+  .nl-doors,.nl-doors-single{grid-template-columns:minmax(0,1fr)}
   .nl-hero-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
