@@ -1,5 +1,15 @@
 # Historique
 
+## Non numéroté · Nunya Aide de nouveau joignable
+
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Panne corrigée** : la première question repasse, avec la vérification anti-robots Cloudflare demandée par le serveur.
+- **Code serveur** : la fonction `nunya-aide` et la migration 008, déjà en service, sont enregistrées dans le dépôt.
+- **Détresse** : la réponse d'orientation vers un adulte s'affiche sur l'appareil, même sans connexion.
+- **Confidentialité** : Cloudflare et l'empreinte quotidienne de connexion sont annoncés ; l'accord est redemandé à tous.
+- **Session** : une panne passagère ne remplace plus la session anonyme.
+
 ## Non numéroté · écrans cassés
 
 Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
