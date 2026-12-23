@@ -4,7 +4,7 @@ import {chromium,expect} from '@playwright/test';import fs from 'node:fs/promise
    à la mise à jour, les leçons déjà validées entrent dans le total sans être datées d’aujourd’hui. */
 const base=process.env.NUNYA_TEST_URL||'http://127.0.0.1:4176/',browser=await launchTestBrowser(chromium),results=[],errors=[];
 const MAX_HEIGHT={360:3600,768:4500,1024:4900,1440:4000};
-const LANDING_ASSETS=['./images/learning-group.jpg','./icons/code-xml.svg','./icons/database.svg','./icons/shield-check.svg','./icons/wrench.svg','./icons/book-open-check.svg','./icons/briefcase-business.svg','./icons/smartphone.svg','./icons/award.svg','./icons/message-circle-question-mark.svg'];
+const LANDING_ASSETS=['./images/learning-pair.jpg','./icons/code-xml.svg','./icons/database.svg','./icons/shield-check.svg','./icons/wrench.svg','./icons/book-open-check.svg','./icons/briefcase-business.svg','./icons/smartphone.svg','./icons/award.svg','./icons/message-circle-question-mark.svg'];
 const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('nunya-state')||'{}'));
 const today=p=>p.evaluate(()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)});
 const audit=async p=>{await p.evaluate(axe.source);return p.evaluate(()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}).then(r=>r.violations.map(v=>v.id+': '+v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(' | '))))};
@@ -29,7 +29,7 @@ try{
   if(width>=1024)await expect(p.locator('.ref-primary-nav')).toBeVisible();
   await expect(p.locator('.nl-photo-credit')).toHaveCount(0);await expect(p.locator('.nl-learner-art')).toHaveCount(0);
   const photoBackground=await hero.evaluate(el=>getComputedStyle(el,'::before').backgroundImage);
-  expect(photoBackground).toContain('learning-group.jpg');
+  expect(photoBackground).toContain('learning-pair.jpg');
   await expect(p.locator('.nl-ref-domain,.nl-ref-course,.nl-ref-facts,.nl-tracks,.nl-close')).toHaveCount(0);
   const landingIcons=await p.locator('.nl-door .nl-mark img,.nl-chip .nl-mark img,.nl-why-icon img').evaluateAll(images=>images.map(img=>({src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0})));
   expect(landingIcons.length).toBeGreaterThan(8);expect(landingIcons.filter(icon=>!icon.loaded)).toEqual([]);
