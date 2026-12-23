@@ -1,7 +1,7 @@
 /* Nunya Aide : assistant d’apprentissage par IA open source (Groq, modèles gpt-oss), via la fonction Supabase « nunya-aide ».
    Ce fichier ne contient que les points d’entrée ; le panneau et le contexte de la page (runtime/aide-panel.js) sont chargés au premier clic, hors du bundle principal. */
 const AIDE_PANEL='./runtime/aide-panel.js?v=__AIDE_PANEL__';
-state.aide=state.aide&&typeof state.aide==='object'?{consent:state.aide.consent===true}:{consent:false};
+state.aide=state.aide&&typeof state.aide==='object'?{consent:state.aide.consent===2?2:false}:{consent:false};
 const aideIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>';
 const aideEnabled=()=>typeof FEATURES==='undefined'||FEATURES.aide!==false;
 
