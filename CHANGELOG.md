@@ -1,5 +1,18 @@
 # Historique
 
+## Non numéroté · style
+
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Un même style** : titres, boutons en pastille et cartes cliquables à contour sombre de l’accueil repris dans Mes cours, Métiers et le catalogue ; titres aussi dans la bibliothèque et les leçons.
+- **Repères de couleur** : Apprendre, Mes cours et Métiers gardent la couleur de leur porte dans le menu et l’en-tête des pages ; les grands bandeaux gardent le fond de l’ambiance, avec un simple liseré.
+- **Matières** : des icônes au trait remplacent les signes (½, ϟ, ◎, Aa, Hello…).
+- **Téléphone** : la première porte de l’accueil est visible sans défiler (360 × 780).
+- **Portes** : les trois ont la même taille ; « Révision du jour » ne tasse plus « Mes cours ».
+- **Mode sombre** : contours et reliefs des cartes, des portes et des boutons secondaires atténués.
+- **Quiz** : la réponse fausse reste cochée en pointillés, sans le vert d’une réussite.
+- **Poids** : la feuille de style du test de positionnement n’est chargée qu’au début du test.
+
 ## Non numéroté · défauts visuels et nouvelle photo
 
 Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
