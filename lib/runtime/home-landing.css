@@ -163,7 +163,7 @@ html[data-mode=dark] :is(.nl-mark,.nl-why-icon) img,html[data-ambiance=nuit] :is
   background:var(--theme-bg);
   color:var(--theme-ink);
 }
-.nl-hero--photo::before{content:"";position:absolute;z-index:-1;top:24px;bottom:24px;right:max(var(--nl-gutter),calc((100% - 1200px)/2 + var(--nl-gutter)));width:min(44%,520px);border-radius:200px 200px 28px 28px;background:url("../images/learning-group.jpg") 72% 40%/cover}
+.nl-hero--photo::before{content:"";position:absolute;z-index:-1;top:24px;bottom:24px;right:max(var(--nl-gutter),calc((100% - 1200px)/2 + var(--nl-gutter)));width:min(44%,520px);border-radius:200px 200px 28px 28px;background:url("../images/learning-pair.jpg") 72% 50%/cover}
 .nl-hero-grid{position:relative;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px)}
 .nl-hero-side{display:flex;align-items:flex-end;justify-content:flex-end}
 #main .nl-hero h1{font-size:clamp(38px,3.5vw,56px)}

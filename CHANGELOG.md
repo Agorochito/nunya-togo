@@ -7,6 +7,17 @@ Le numéro de version reste à fixer par le propriétaire ; cette entrée ne cha
 - **Code conservé** : ce que l'élève écrit pendant que l'éditeur se charge (connexion lente) est désormais enregistré. Avant, le texte s'affichait dans l'éditeur, mais l'ancien code restait en mémoire.
 - **Test** : `test-code-runtimes.mjs` retient le module de l'éditeur et vérifie la saisie dans la zone de secours.
 
+## Non numéroté · défauts visuels et nouvelle photo
+
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Photo d'accueil** : remplacée par une photo où les deux visages sont entiers (Pexels, Kampus Production).
+- **Chargement** : le pied de page ne saute plus, et le cadre vert autour des pages disparaît.
+- **Téléphone** : la recherche revient dans l'en-tête ; les liens légaux du pied de page sont plus faciles à toucher.
+- **Mini-quiz** : une mauvaise réponse n'est plus affichée en vert.
+- **Menu et textes** : « Portfolio », désactivé, quitte le menu « Plus » ; « À propos » mentionne l'IA distante de Nunya Aide.
+- **Nunya Aide** : un message d'erreur se distingue d'une réponse.
+
 ## Non numéroté · Nunya Aide de nouveau joignable
 
 Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
