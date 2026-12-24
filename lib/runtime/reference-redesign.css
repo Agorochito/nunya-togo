@@ -163,3 +163,25 @@
  .ref-header{display:none}
  .ref-site .workspace>main{max-width:none;padding:0}
 }
+/* Langage commun, repris de l’accueil : titres forts, un bouton plein et un bouton contour en pastille, carte cliquable à contour encre. Chaque porte a sa couleur. */
+body[data-door=web]{--door:var(--dom-web);--door-s:var(--dom-web-soft)}
+body[data-door=data]{--door:var(--dom-data);--door-s:var(--dom-data-soft)}
+body[data-door=sec]{--door:var(--dom-sec);--door-s:var(--dom-sec-soft)}
+.ref-site #main :is(.a-page-head,.a-path-hero,.nunya-catalogue-intro,.curr-lesson-head) h1,.ref-site #main>.page-title{font-family:var(--font-heading);font-weight:800;letter-spacing:-.035em}
+body[data-door]:not([data-door=""]) #main :is(.a-page-head,.curr-lesson-head,.school-hero) h1::before{display:block;width:56px;height:6px;margin-bottom:12px;border-radius:var(--r-pill);background:var(--door);content:""}
+body[data-door]:not([data-door=""]) #main :is(.a-page-head,.curr-lesson-head,.school-hero) .eyebrow,body[data-door]:not([data-door=""]) #main .school-hero h1 em{color:var(--door)}
+/* Le fond du héros reste celui de l’ambiance ; la porte n’ajoute qu’un liseré, éclairci pour rester visible sur fond sombre. */
+body[data-door]:not([data-door=""]) #main :is(.a-path-hero,.nunya-catalogue-hero){border-top:6px solid color-mix(in srgb,var(--door) 50%,var(--hero-ink))}
+body[data-door]:not([data-door=""]) :is(.ref-primary-nav>[aria-current=page],.bottom-nav :is(a,button).active){background:var(--door-s);color:var(--door);box-shadow:inset 0 -3px var(--door)}
+.ref-site #main :is(.primary,a.primary,.secondary,.nunya-course-start,.nunya-catalogue-secondary,.nunya-catalogue-clear){min-height:44px;border-radius:var(--r-pill);font-weight:750}
+.ref-site #main :is(.secondary,.nunya-catalogue-secondary,.nunya-catalogue-clear){border-width:2px}
+.ref-site #main :is(a.nunya-course-card,a.a-path-card,a.a-track,.school-subject-grid>button){border:2px solid var(--theme-ink);border-radius:var(--r-l);box-shadow:0 4px 0 var(--theme-ink)}
+.ref-site #main .school-subject-grid svg{width:32px;height:32px;color:var(--door,var(--accent-text));stroke-width:1.7}
+.ref-site #main :is(.curr-reading,.curr-chapter-end) fieldset[data-wrong] label:has(input:checked){border:2px dashed var(--warm);background:var(--theme-surface);color:var(--theme-ink)}
+.ref-site #main :is(.secondary,.nunya-catalogue-secondary,.nunya-catalogue-clear):not(:disabled){border-color:var(--theme-ink)}
+/* En sombre, l’encre est presque blanche : contours et reliefs atténués. */
+:is(html[data-mode=dark],html[data-ambiance=nuit]) .ref-site #main :is(a.nunya-course-card,a.a-path-card,a.a-track,.school-subject-grid>button){border-color:color-mix(in srgb,var(--theme-ink) 35%,transparent);box-shadow:0 4px 0 color-mix(in srgb,var(--theme-ink) 35%,transparent)}
+:is(html[data-mode=dark],html[data-ambiance=nuit]) .ref-site #main :is(.secondary,.nunya-catalogue-secondary,.nunya-catalogue-clear):not(:disabled){border-color:color-mix(in srgb,var(--theme-ink) 35%,transparent)}
+.ref-site #main .curr-mobile-tabs :is(button,summary){border-radius:var(--r-pill)}
+.ref-site #main .a-hero-actions>*{justify-content:center;text-align:center}
+.ref-site #main :is(.curr-reading,.curr-chapter-end) fieldset[data-wrong] input:checked{accent-color:var(--warm)}

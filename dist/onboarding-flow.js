@@ -204,7 +204,15 @@
   let assessmentReady = null;
   function loadAssessment() {
     window.NunyaAssessmentHost = { state, toast, academyChoiceOrder };
-    return assessmentReady || (assessmentReady = import(new URL('./runtime/assessment.js', document.baseURI).href).catch(error => { assessmentReady = null; throw error; }));
+    const sheet = () => new Promise((resolve, reject) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = new URL('./runtime/assessment-ui.css', document.baseURI).href;
+      link.onload = resolve;
+      link.onerror = () => { link.remove(); reject(Error('assessment-ui.css')); };
+      document.head.append(link);
+    });
+    return assessmentReady || (assessmentReady = sheet().then(() => import(new URL('./runtime/assessment.js', document.baseURI).href)).catch(error => { assessmentReady = null; throw error; }));
   }
 
   function saveAssessmentResults(assessment) {
