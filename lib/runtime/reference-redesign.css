@@ -105,7 +105,6 @@
 @media(max-width:370px){
  .ref-header-inner{gap:4px;padding-inline:10px}
  .ref-header-tools{gap:4px}
- .ref-header .search-button{display:none}
  .ref-site .workspace>main{padding-inline:13px}
 }
 @media(max-width:340px){
