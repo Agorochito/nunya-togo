@@ -1,5 +1,12 @@
 # Historique
 
+## Non numéroté · code écrit avant l'éditeur
+
+Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.
+
+- **Code conservé** : ce que l'élève écrit pendant que l'éditeur se charge (connexion lente) est désormais enregistré. Avant, le texte s'affichait dans l'éditeur, mais l'ancien code restait en mémoire.
+- **Test** : `test-code-runtimes.mjs` retient le module de l'éditeur et vérifie la saisie dans la zone de secours.
+
 ## Non numéroté · style
 
 Le numéro de version reste à fixer par le propriétaire ; cette entrée ne change pas le numéro 5.30.0.

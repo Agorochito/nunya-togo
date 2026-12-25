@@ -1,6 +1,9 @@
 {
   "results": [
     {
+      "typingBeforeEditorLoads": "saved"
+    },
+    {
       "lesson": "py-m2-02",
       "reference": "passed",
       "freeRun": "preserves assessed success"
